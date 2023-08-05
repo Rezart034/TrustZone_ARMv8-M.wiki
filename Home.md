@@ -4,8 +4,10 @@ L'objectif de ce wiki est de recenser les informations sur le fonctionnement du 
 
 On verras plus précisément le cortex M33 qui est une architecture 32bits.
 
-Sommaire
+## Sommaire
 
-[Différence Cortex-A/Cortex-M](https://github.com/Rezart034/TrustZone_ARMv8-M/wiki/Diff%C3%A9rence-TrustZone-Cortex%E2%80%90A-et-Cortex%E2%80%90M)
+* [Différence Cortex-A/Cortex-M](https://github.com/Rezart034/TrustZone_ARMv8-M/wiki/Diff%C3%A9rence-TrustZone-Cortex%E2%80%90A-et-Cortex%E2%80%90M)
+* [Les registres](https://github.com/Rezart034/TrustZone_ARMv8-M/wiki/Les-registres)
+
 
 
