@@ -12,7 +12,7 @@ Dans les registres spéciaux on retrouve :
 * r15 (PC), Program Counter, ce registre indique l'adresse de l'instruction à exécuter. On peut le modifier pour faire des sauts dans le code.
 * xPSR, Program Status Register, c'est un registre d'état qui indique donc l'état d'exécution d'un programme. Il peut indiquer les valeurs de l'ALU (APSR), l'état d'exécution (EPSR) ainsi que le numéro de l'interruption en cours (IPSR).
 
-[Image registre]
+![Registre de base](https://photos.app.goo.gl/ZX6eJXdn6UAsYS5a7)
 
 L'APSR contient cinq drapeaux : 
 * (V) Overflow : indique si le résultat dépasse les valeurs permises.
