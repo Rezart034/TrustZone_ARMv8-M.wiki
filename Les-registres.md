@@ -38,11 +38,15 @@ On a vu précédemment que le registre 13 est un pointeur de pile, ici il sera u
 * MSP_S : état **Secure** et mode **Handler**
 On utilise donc un pointeur de pile différent mais celui-ci reste toujours accessible depuis le registre 13.
 
-De plus chaque Stack Pointer à un pointeur de limite de registre (Limit Register). On en à donc quatre : 
+De plus chaque Stack Pointer à un pointeur Limit Register. On en à donc quatre : 
 * PSPLIM_NS : état **Non Secure** et mode **Thread**
 * MSPLIM_NS : état **Non Secure** et mode **Handler**
 * PSPLIM_S : état **Secure** et mode **Thread**
 * MSPLIM_S : état **Secure** et mode **Handler**
+Ce pointeur va permettre d'intercepter les débordements de pile (Overflow) avec une exception **UsageFault**. Cette exception correspond au bit STKOF=1 (STKOF = Stack Overflow) du registre UFSR.
+
+Enfin on à aussi un registre CONTROL ainsi que trois registres de contrôle des exceptions/interruptions qui sont eux aussi présent en Secure et Non Secure.
+
 
 
 
