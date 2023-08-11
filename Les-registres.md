@@ -12,6 +12,7 @@ Dans les registres spéciaux on retrouve :
 * r15 (PC), Program Counter, ce registre indique l'adresse de l'instruction à exécuter. On peut le modifier pour faire des sauts dans le code.
 * xPSR, Program Status Register, c'est un registre d'état qui indique donc l'état d'exécution d'un programme. Il peut indiquer les valeurs de l'ALU (APSR), l'état d'exécution (EPSR) ainsi que le numéro de l'interruption en cours (IPSR).
 
+
 ![Registre de base](https://photos.app.goo.gl/ZX6eJXdn6UAsYS5a7)
 
 L'APSR contient cinq drapeaux : 
@@ -25,10 +26,23 @@ L'EPSR indique si le microprocesseur exécute une instruction If-Then ou une ins
 
 L'IPSR quant à lui va contenir le numéro de l'interruption en cours.
 
-[Image xPSR] 
+![](https://ars.els-cdn.com/content/image/3-s2.0-B9780128032770000047-f04-04-9780128032770.jpg)
 
 
 # Les registres spéciaux apporté par l'extension TrustZone
+
+On a vu précédemment que le registre 13 est un pointeur de pile, ici il sera un alias car on utilise un pointeur différent selon le mode/état :
+* PSP_NS : état **Non Secure** et mode **Thread**
+* MSP_NS : état **Non Secure** et mode **Handler**
+* PSP_S : état **Secure** et mode **Thread**
+* MSP_S : état **Secure** et mode **Handler**
+On utilise donc un pointeur de pile différent mais celui-ci reste toujours accessible depuis le registre 13.
+
+De plus chaque Stack Pointer à un pointeur de limite de registre (Limit Register). On en à donc quatre : 
+* PSPLIM_NS : état **Non Secure** et mode **Thread**
+* MSPLIM_NS : état **Non Secure** et mode **Handler**
+* PSPLIM_S : état **Secure** et mode **Thread**
+* MSPLIM_S : état **Secure** et mode **Handler**
 
 
 
