@@ -6,14 +6,17 @@ Dans les registres à usage général on trouve deux catégories :
 * les registres bas (de r0 à r7),ce sont des registres tout usage disponibles pour toutes les instructions 16 et 32 bits.
 * les registres haut (de r8 à r12), ce sont des registres tout usage seulement disponibles pour les instructions 32bits.
 
-Dans les registres spéciaux on retrouve : 
+Ainsi que trois autres registres : 
 * r13 (SP), Stack Pointer, pointeur de pile indiquant l'adresse de la dernière données ajoutée à la pile.
 * r14 (LR), Link Register, ce registre est automatiquement mis à jour lors d'appel de fonction. Il va contenir l'adresse de retour de la fonction.
 * r15 (PC), Program Counter, ce registre indique l'adresse de l'instruction à exécuter. On peut le modifier pour faire des sauts dans le code.
-* xPSR, Program Status Register, c'est un registre d'état qui indique donc l'état d'exécution d'un programme. Il peut indiquer les valeurs de l'ALU (APSR), l'état d'exécution (EPSR) ainsi que le numéro de l'interruption en cours (IPSR).
 
 
 ![Registre de base](https://photos.app.goo.gl/ZX6eJXdn6UAsYS5a7)
+
+# Les registres spéciaux
+
+Dans les registres spéciaux on trouve tout d'abord le registre xPSR (Program Status Register), un registre d'état qui indique l'état d'exécution d'un programme. Il peut indiquer les valeurs de l'ALU (APSR), l'état d'exécution (EPSR) ainsi que le numéro de l'interruption en cours (IPSR).
 
 L'APSR contient cinq drapeaux : 
 * (V) Overflow : indique si le résultat dépasse les valeurs permises.
@@ -27,9 +30,6 @@ L'EPSR indique si le microprocesseur exécute une instruction If-Then ou une ins
 L'IPSR quant à lui va contenir le numéro de l'interruption en cours.
 
 ![](https://ars.els-cdn.com/content/image/3-s2.0-B9780128032770000047-f04-04-9780128032770.jpg)
-
-
-# Les registres spéciaux apporté par l'extension TrustZone
 
 On a vu précédemment que le registre 13 est un pointeur de pile, ici il sera un alias car on utilise un pointeur différent selon le mode/état :
 * PSP_NS : état **Non Secure** et mode **Thread**
