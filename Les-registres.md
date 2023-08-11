@@ -16,7 +16,7 @@ Dans les registres à usage général, on trouve deux catégories :
 
 Ainsi que trois autres registres :
 
-* r13 (SP), Stack Pointer, pointeur de pile indiquant l'adresse de la dernière donnée ajoutée à la pile.
+* r13 (SP), Stack Pointer, pointeur de pile indiquant l'adresse mémoire actuelle de la pile.
 
 * r14 (LR), Link Register, ce registre est automatiquement mis à jour lors d'appel de fonction. Il va contenir l'adresse de retour de la fonction.
 
