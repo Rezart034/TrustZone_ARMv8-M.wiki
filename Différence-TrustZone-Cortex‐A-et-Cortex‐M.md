@@ -1,4 +1,3 @@
-# Différence TrustZone Cortex-A et Cortex-M
 
 ### Cortex-A
 Ils sont destinés à des applications plus puissantes et polyvalentes, tels que les smartphones, tablettes, serveurs, ordinateurs portables et autres dispositifs nécessitant des performances élevées. L'architecture **ARMv8-A** apporte des améliorations significatives par rapport aux générations précédentes, notamment la prise en charge de l'exécution en mode 64 bits. 
