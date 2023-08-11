@@ -1,1 +1,1 @@
-E et I
+Il est possible de définir une priorité plus faible pour les interruptions **Non Secure** pour que les interruptions **Secure** soient toujours prioritaire sur celle-ci.
