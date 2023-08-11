@@ -1,5 +1,5 @@
 # Principe et fonctionnement
-La séparation entre les deux modes ce fait par définition mémoire. Deux nouvelles fonctionnalitées:
+La séparation entre les deux modes ce fait par définition mémoire. Deux nouvelles fonctionnalités:
 * **La Secure Attribution Unit** (SAU) :
 * **L'implementation Defined Attribution Unit** (IDAU) : 
 
