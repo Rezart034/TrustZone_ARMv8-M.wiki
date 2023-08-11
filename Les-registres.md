@@ -1,4 +1,4 @@
-# Les registres de base de ARMv8-M
+## Les registres de base de ARMv8-M
 
 
 
@@ -30,7 +30,7 @@ Ainsi que trois autres registres :
 
 
 
-# Les registres spéciaux
+## Les registres spéciaux
 
 
 
