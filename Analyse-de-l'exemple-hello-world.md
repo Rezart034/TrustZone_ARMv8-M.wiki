@@ -24,9 +24,13 @@ Comme vu au-dessus, la définition des zones mémoires ce fait dans les fichiers
 
 Pour pouvoir mieux suivre le déroulement du programme, on utilise le **Debug Mode**. On pourra ainsi suivre chaque étape du programme que ce soit au niveau des registres, mais aussi du code (en C et en assembleur).
 
+[Suite de screen des étapes à suivre pour lancer le Debug Mode]
+
 On peut donc exécuter le projet **Secure** en mode **Debug** sur la board.
 
 ## Déroulement du programme
 
 
 On remarque au lancement du programme que le registre msp à la même valeur que le registre msp_s (0x30007ff8). Cela nous confirme qu'au départ, on est en mode **Secure**.
+
+[screen registre msp et msp_s au démarrage du programme]
