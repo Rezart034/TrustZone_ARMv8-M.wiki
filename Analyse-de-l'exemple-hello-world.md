@@ -6,9 +6,11 @@ Avant tout il est intéressant de noter qu'un projet **TrustZone** est composé 
 
 
 On va ici s'attarder sur les fichiers ayant un lien avec l'utilisation du **TrustZone**.
- Tout d'abord on à les fichiers veneer_table.c et veneer_table.h qui vont contenir toutes les **Secure Entry Fonction**, soit les fonctions **Secure** pouvant être appelées depuis l'état **Non Secure**. Le fichier veneer_table.h ainsi que le fichier lpcxpresso55s06_hello_world_s_CMSE_lib.o vont être utilisés pour faire la connexion entre les deux projets. le fichier librairie est généré par le linker pendant la compilation du projet **Secure**, il faut donc toujours compiler le projet **Secure** en premier.
+ Tout d'abord on à les fichiers veneer_table.c et son fichier d'en-tête veneer_table.h qui vont contenir toutes les **Secure Entry Fonction**, soit les fonctions **Secure** pouvant être appelées depuis l'état **Non Secure**. Le fichier veneer_table.h ainsi que le fichier lpcxpresso55s06_hello_world_s_CMSE_lib.o vont être utilisés pour faire la connexion entre les deux projets. le fichier librairie est généré par le linker pendant la compilation du projet **Secure**, il faut donc toujours compiler le projet **Secure** en premier.
 
-[Exemple de Secure Entry Fonction]
+![Security Entry Fonction](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-25%20111619.png)
+
+On peut voir que cette fonction possède l'attribut **TZM_IS_NOSECURE_ENTRY**, une macro extension de "__attribute__((cmse_nonsecure_entry))", permettant d'indiquer qu'une fonction doit être accessible et appelable depuis le contexte non sécurisé (non-secure) d'un environnement TrustZone. Cette fonction effectue dans un premier temps une vérification pour garantir que la chaîne de caractères **s** est correctement formatée puis ensuite qu'elle est bien stocké en mémoire **Non Secure**. Si c'est bien le cas elle fera appel à la fonction **PRINTF** pour afficher la chaine de caractère **s** dans la console. On verra ensuite pendant l'exécution de l'exemple cette étape en assembleur.
 
 Enfin, on a deux fichiers, "tzm_config.c" et "tzm_config.h", qui ne sont utilisés que par le projet **Secure** et vont permettre de configurer l'environnement TrustZone.
 
@@ -16,7 +18,15 @@ Enfin, on a deux fichiers, "tzm_config.c" et "tzm_config.h", qui ne sont utilis�
 ## Définition des zones mémoires
 
 
-Comme vu au-dessus, la définition des zones mémoires ce fait dans les fichiers "tzm_config.c" et "tzm_config.h". 
+Comme vu au-dessus, la définition des zones mémoires ce fait dans les fichiers "tzm_config.c" et son fichier d'en-tête "tzm_config.h". on y trouve la fonction **BOARD_InitTrustZone()** qui va configurer l'environnement **TrustZone** qui sera appelé par la fonction **SystemInitHook()**. C'est une fonction prédéfinie par la bibliothèque ou le framework utilisé pour le développement, et qui est souvent définie dans des fichiers de démarrage fournis par le fabricant du microcontrôleur ou l'environnement de développement. Cette fonction sera toujours appelé au démarrage du système, et ce avant l'exécution du code principal.
+
+![Fonction BOARD_InitTrustZone()](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-25%20193650.png)
+
+On peut voir que dans cette fonction sont configurés :
+* La SAU : Pour sa configuration on commence par la désactiver et configurer tout les accès comme Secure (SAU->CTRL = 0;). On va ensuite sélectionner un registre mémoire (SAU->RNR = 0;) et définir l'adresse de base de ce registre (SAU->RBAR = SAU_REGION_0_BASE & SAU_RBAR = SAU_REGION_0_BASE & SAU_RBAR_BADDR_Msk;). Ensuite on peut définir l'adresse de fin ainsi que les permissions (SAU->RLAR = ...). Les autres régions (1 et 2) sont ensuite configuré de la même manière.
+* L'AHB : L'Advanced High-Performance Bus, un bus système utilisé dans les architectures ARM pour connecter différents composants et modules d'un système sur puce (SoC).
+* Les pins GPIO : AHB_SECURE_CTRL->SEC_GPIO_MASK0 et AHB_SECURE_CTRL->SEC_GPIO_MASK1 : Configurations permettant de spécifier si les broches GPIO sont autorisées (1) ou interdites (0) en termes d'accès sécurisé.
+* Les interruptions : NVIC->ITNS[0] et NVIC->ITNS[1] : Ces registres déterminent si les interruptions sont **Secure** (0) ou **Non Secure** (1).
 
 
 ## Utilisation de l'IDE "MCUXpresso IDE"
@@ -29,7 +39,6 @@ Pour pouvoir mieux suivre le déroulement du programme, on utilise le **Debug Mo
 On peut donc exécuter le projet **Secure** en mode **Debug** sur la board.
 
 ## Déroulement du programme
-
 
 On remarque au lancement du programme que le registre msp à la même valeur que le registre msp_s (0x30007ff8). Cela nous confirme qu'au départ, on est en mode **Secure**.
 
