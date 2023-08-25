@@ -106,6 +106,6 @@ On a donc :
 
 * **BASEPRI** : registre utilisé pour définir une priorité de base minimal pour les interruptions. Cela permet donc de bloquer donc toutes les interruptions ayant une priorité inférieure à celle définie dans ce registre. Les interruptions ayant une priorité égale ou supérieure seront toujours exécuté. Si l'on souhaite ne bloquer aucune interruption, on peut mettre le registre à 0.
 
-
+![Registre spéciaux](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/cm33-spe_register.png)
 
 Il faut garder en tête que ces registres ont chacun deux occurrences, une **Secure** et une **Non Secure**.
