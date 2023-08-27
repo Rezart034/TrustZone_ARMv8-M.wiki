@@ -59,7 +59,47 @@ On remarque au lancement du programme que le registre msp à la même valeur que
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/registre_depart.png)
 
-On continue jusqu'au premier **breakpoint**, avant le passage au mode **Non Secure**.
+On continue jusqu'au premier **breakpoint**, avant le passage au mode **Non Secure** :
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/resultat_premier_breakpoint.png)
+
+On avance ensuite avec Step Into pour faire instruction par instruction, tout en sélectionnant le bouton "" pour le faire depuis les instructions **assembleurs** (petit "i" bleu en haut à droite).
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/selection_par_instruction_assembleur.png)
+
+On s'arrête sur l'instruction TZM_JumpToNormalWorld(NON_SECURE_START), c'est elle qui initie le passage au mode **Non Secure **. La variable NON_SECURE_START fait référence à l'adresse mémoire de la mémoire flash **Non Secure** (0x00010000).
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/appel_main_ns.png)
+
+EN avançant dans cette fonction on peut voir un appel à la fonction resetHandler_ns(), 
+ dans laquelle on écrase le contenue des registres r0, r1, r2 et r3 : 
+
+ ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/assembleur_reset_depart.png)
+
+
+En continuant on remarque ensuite que les registres r7 à r12 sont eux aussi écrasés : 
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/ecrasement_autre_registre.png)
+
+On peut voir après le "nettoyage" que le contenue des registres r0-r12 est uniformisé : 
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/registre_ecrase.png)
+
+En avançant dans les instructions on peut voir l'instruction **blxns** qui permet de passer au mode **Non Secure** : 
+
+https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/blxns_commande.png
+
+On remarque que l'instruction à comme paramètre le registre r4 [...] .
+
+En regardant les registres on remarque bien que le registre **msp** et * msp_ns ont la même valeur, no est donc en mode **Non Secure** : 
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/msp_non_secure.png)
+
+On peut avancer jusqu'au prochain **breakpoint** se trouvant dans le main Non Secure, PRINTF_NSE(). A partir de là on peut refaire du Step InTo depuis les instructions assembleur car pour pouvoir faire appel à la fonction printf() il faudra passer en mode secure.
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/main_non_secure.png)
+
+
+
+
 
