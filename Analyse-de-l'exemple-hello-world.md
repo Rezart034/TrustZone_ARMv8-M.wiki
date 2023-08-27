@@ -6,7 +6,7 @@ Avant tout il est intéressant de noter qu'un projet **TrustZone** est composé 
 
 
 On va ici s'attarder sur les fichiers ayant un lien avec l'utilisation du **TrustZone**.
- Tout d'abord on à les fichiers veneer_table.c et son fichier d'en-tête veneer_table.h qui vont contenir toutes les **Secure Entry Fonction**, soit les fonctions **Secure** pouvant être appelées depuis l'état **Non Secure**. Le fichier veneer_table.h ainsi que le fichier lpcxpresso55s06_hello_world_s_CMSE_lib.o vont être utilisés pour faire la connexion entre les deux projets. le fichier librairie est généré par le linker pendant la compilation du projet **Secure**, il faut donc toujours compiler le projet **Secure** en premier.
+ Tout d'abord on à les fichiers veneer_table.c et son fichier d'en-tête veneer_table.h qui vont contenir toutes les **Secure Entry Fonction**, soit les fonctions **Secure** pouvant être appelées depuis l'état **Non Secure**. Le fichier veneer_table.h ainsi que le fichier lpcxpresso55s06_hello_world_s_CMSE_lib.o vont être utilisés pour faire la connexion entre les deux projets. le fichier library est généré par le linker pendant la compilation du projet **Secure**, il faut donc toujours compiler le projet **Secure** en premier.
 
 ![Security Entry Fonction](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-25%20111619.png)
 
@@ -38,11 +38,11 @@ Avant de commencer on peut voir un ajout de paramètre sur les deux projets :
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/parametre_s.png)
 
-Dans le projet **Secure** on ajoute deux commandes "--cmse-implib" et "--out-implib=hello_world_s_CMSE_lib.o" permettant de générer le fichier library.
+Dans le projet **Secure** on ajoute deux commandes "--cmse-implib" et "--out-implib=hello_world_s_CMSE_lib.o" permettant de générer le fichier objet.
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/parametre_ns.png)
 
-Dans le projet **Non Secure** on fait le lien avec le fichier library.
+Dans le projet **Non Secure** on fait le lien avec le fichier objet.
 
 On peut ensuite build le projet **Secure** dans un premier temps, puis le **Non Secure** dans un second. L'ordre est important car permet de faire le lien entre le projet **Non Secure** et les fonctions **Secure** accessible depuis ce dernier.
 
@@ -58,3 +58,8 @@ On peut ensuite exécuter le code en **Debug mode** :
 On remarque au lancement du programme que le registre msp à la même valeur que le registre msp_s (0x30007ff8). Cela nous confirme qu'au départ, on est en mode **Secure**.
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/registre_depart.png)
+
+On continue jusqu'au premier **breakpoint**, avant le passage au mode **Non Secure**.
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/resultat_premier_breakpoint.png)
+
