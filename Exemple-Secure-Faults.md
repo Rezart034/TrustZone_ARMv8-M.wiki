@@ -3,5 +3,5 @@ Dans cette exemple on montre le déclenchement de différentes Secure Faults. L'
 * TEST 1: erreur de transition de **Secure** vers **Non Secure**
 * TEST 2: erreur de transition de **Non Secure** vers **Secure**
 * TEST 3: erreur d'accès de données depuis le mode **Non Secure** (exemple 1)
-* TEST 4: erreur de paramètre d'entré dans la fonction NSE.
+* TEST 4: erreur de paramètre d'entré dans la fonction **NSE** (**Non Secure Entry**).
 * TEST 5: erreur d'accès de données depuis le mode **Non Secure** (exemple 2)
