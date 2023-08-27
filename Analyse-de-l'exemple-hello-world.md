@@ -25,7 +25,7 @@ Enfin, on a deux fichiers, "tzm_config.c" et "tzm_config.h", qui ne sont utilis�
 
 
 
-## Définition des zones mémoires
+## Initialisation du TrustZone
 
 
 
