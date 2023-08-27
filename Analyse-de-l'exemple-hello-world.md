@@ -87,7 +87,7 @@ On peut voir après le "nettoyage" que le contenue des registres r0-r12 est unif
 
 En avançant dans les instructions on peut voir l'instruction **blxns** qui permet de passer au mode **Non Secure** : 
 
-https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/blxns_commande.png
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/blxns_commande.png)
 
 On remarque que l'instruction à comme paramètre le registre r4 [...] .
 
@@ -99,7 +99,10 @@ On peut avancer jusqu'au prochain **breakpoint** se trouvant dans le main Non Se
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/main_non_secure.png)
 
+On passe donc par la fonction DbgConsole_Printf_NSE, défini dans le fichier veneer_table.c. Commme vu précedemment cette fonction sert de point d'entrer au mode **Secure**. EN suivant les instructions en assembleur on peut y voir l'instruction **sg** qui fait la transition au mode **Secure**.
 
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/instruction_sg.png)
 
+Enfin on à la fonction printf() permettant l'affichage du texte :
 
-
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/fonction_printf.png)
