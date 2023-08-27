@@ -13,7 +13,7 @@ On va ici s'attarder sur les fichiers ayant un lien avec l'utilisation du **Trus
  Tout d'abord, on a les fichiers veneer_table.c et son fichier d'en-tête veneer_table.h qui vont contenir toutes les **Secure Entry Fonction**, soit les fonctions **Secure** pouvant être appelées depuis l'état **Non Secure**. Le fichier veneer_table.h ainsi que le fichier lpcxpresso55s06_hello_world_s_CMSE_lib.o vont être utilisés pour faire la connexion entre les deux projets. Le fichier library est généré par le linker pendant la compilation du projet **Secure**, il faut donc toujours compiler le projet **Secure** en premier.
 
 
-![Security Entry Fonction](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture d'écran 2023-08-25 111619.png)
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-25%20111619.png)
 
 
 On peut voir que cette fonction possède l'attribut **TZM_IS_NOSECURE_ENTRY**, une macro extension de "__attribute__((cmse_nonsecure_entry))", permettant d'indiquer qu'une fonction doit être accessible et appelable depuis le contexte non sécurisé (non-secure) d'un environnement TrustZone. Cette fonction effectue dans un premier temps une vérification pour garantir que la chaîne de caractères **s** est correctement formatée puis ensuite qu'elle est bien stocké en mémoire **Non Secure**. Si c'est bien le cas, elle fera appel à la fonction **PRINTF** pour afficher la chaîne de caractère **s** dans la console. On verra ensuite pendant l'exécution de l'exemple cette étape en assembleur.
@@ -32,7 +32,7 @@ Enfin, on a deux fichiers, "tzm_config.c" et "tzm_config.h", qui ne sont utilis�
 Comme vu au-dessus, la définition des zones mémoires ce fait dans les fichiers "tzm_config.c" et son fichier d'en-tête "tzm_config.h". On y trouve la fonction **BOARD_InitTrustZone()** qui va configurer l'environnement **TrustZone** qui sera appelé par la fonction **SystemInitHook()**. C'est une fonction prédéfinie par la bibliothèque ou le framework utilisé pour le développement, et qui est souvent définie dans des fichiers de démarrage fournis par le fabricant du microcontrôleur ou l'environnement de développement. Cette fonction sera toujours appelée au démarrage du système, et ceux avant l'exécution du code principal.
 
 
-![Fonction BOARD_InitTrustZone()](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture d'écran 2023-08-25 193650.png)
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-25%20193650.png)
 
 
 On peut voir que dans cette fonction sont configurés :
