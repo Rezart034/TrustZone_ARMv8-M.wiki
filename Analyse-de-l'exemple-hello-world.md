@@ -1,5 +1,6 @@
 Pour cet exemple, on utilisera la board lpcxpresso55s0.
 Avant tout, il est intéressant de noter qu'un projet **TrustZone** est composé de deux projets, un **Secure** et un **Non Secure**.
+Les exemples vus ici proviennent tous de l'ide MCUXPRESSO.
 
 
 
