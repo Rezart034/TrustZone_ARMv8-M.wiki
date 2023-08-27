@@ -97,7 +97,7 @@ On continue jusqu'au premier **breakpoint**, avant le passage au mode **Non Secu
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/resultat_premier_breakpoint.png)
 
 
-On avance ensuite avec Step Into pour faire instruction par instruction, tout en sélectionnant le bouton "" pour le faire depuis les instructions **assembleurs** (petit "i" bleu en haut à droite).
+On avance ensuite avec Step Into pour faire instruction par instruction, tout en sélectionnant le bouton "Instruction Stepping Mode" pour le faire depuis les instructions **assembleurs** (petit "i" bleu en haut à droite).
 
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/selection_par_instruction_assembleur.png)
