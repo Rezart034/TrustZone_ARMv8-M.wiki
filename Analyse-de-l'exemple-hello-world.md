@@ -35,19 +35,26 @@ On peut voir que dans cette fonction sont configurés :
 Pour pouvoir mieux suivre le déroulement du programme, on utilise le **Debug Mode**. On pourra ainsi suivre chaque étape du programme que ce soit au niveau des registres, mais aussi du code (en C et en assembleur).
 
 Avant de commencer on peut voir un ajout de paramètre sur les deux projets :
+
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/parametre_s.png)
+
 Dans le projet **Secure** on ajoute deux commandes "--cmse-implib" et "--out-implib=hello_world_s_CMSE_lib.o" permettant de générer le fichier library.
+
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/parametre_ns.png)
+
 Dans le projet **Non Secure** on fait le lien avec le fichier library.
 
 On peut ensuite build le projet **Secure** dans un premier temps, puis le **Non Secure** dans un second. L'ordre est important car permet de faire le lien entre le projet **Non Secure** et les fonctions **Secure** accessible depuis ce dernier.
+
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/clic_build.png)
 
 On peut ensuite exécuter le code en **Debug mode** : 
+
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/clic_debug.png)
 
 
 ## Déroulement du programme
 
 On remarque au lancement du programme que le registre msp à la même valeur que le registre msp_s (0x30007ff8). Cela nous confirme qu'au départ, on est en mode **Secure**.
+
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/registre_depart.png)
