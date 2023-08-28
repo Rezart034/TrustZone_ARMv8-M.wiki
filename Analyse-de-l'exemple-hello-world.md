@@ -154,7 +154,7 @@ On peut avancer jusqu'au prochain **breakpoint** se trouvant dans le main Non Se
 On passe donc par la fonction DbgConsole_Printf_NSE, définie dans le fichier veneer_table.c. Comme vu précédemment cette fonction sert de point d'entrer au mode **Secure**. EN suivant les instructions en assembleur, on peut y voir l'instruction **sg** qui fait la transition au mode **Secure**.
 
 
-![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/instruction_sg.png)
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-28%20115529.png)
 
 Depuis le mode **Secure**, on a maintenant accès à la fonction printf() permettant l'affichage du texte :
 
