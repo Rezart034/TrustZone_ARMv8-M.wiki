@@ -155,8 +155,11 @@ On passe donc par la fonction DbgConsole_Printf_NSE, définie dans le fichier ve
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/instruction_sg.png)
 
-
-Enfin, on a la fonction printf() permettant l'affichage du texte :
+Depuis le mode **Secure**, on a maintenant accès à la fonction printf() permettant l'affichage du texte :
 
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/fonction_printf.png)
+
+Enfin on peut voir l'instruction **bxns** permettant le retour du mode **Secure** vers **Non Secure** :
+
+![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/bxns.png)
