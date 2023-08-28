@@ -12,6 +12,7 @@ Les exemples vus ici proviennent tous de l'ide MCUXPRESSO. J'ai de plus suivi le
 
 On va ici s'attarder sur les fichiers ayant un lien avec l'utilisation du **TrustZone**.
  Tout d'abord, on a les fichiers veneer_table.c et son fichier d'en-tête veneer_table.h qui vont contenir toutes les **Secure Entry Fonction**, soit les fonctions **Secure** pouvant être appelées depuis l'état **Non Secure**. Le fichier veneer_table.h ainsi que le fichier lpcxpresso55s06_hello_world_s_CMSE_lib.o vont être utilisés pour faire la connexion entre les deux projets. Le fichier library est généré par le linker pendant la compilation du projet **Secure**, il faut donc toujours compiler le projet **Secure** en premier.
+Le fichier header veneer_table.h se trouve aussi dans le projet **Non Secure**.
 
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/Capture%20d'%C3%A9cran%202023-08-25%20111619.png)
@@ -59,7 +60,7 @@ Avant de commencer, on peut voir un ajout de paramètre sur les deux projets :
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/parametre_s.png)
 
 
-Dans le projet **Secure** on ajoute deux commandes "--cmse-implib" et "--out-implib=hello_world_s_CMSE_lib.o" permettant de générer le fichier objet.
+Dans le projet **Secure** on ajoute deux commandes "--cmse-implib" et "--out-implib=hello_world_s_CMSE_lib.o" permettant de générer le fichier objet contenant les adresses des fonctions NSE.
 
 
 ![](https://github.com/Rezart034/TrustZone_ARMv8-M/blob/main/parametre_ns.png)
