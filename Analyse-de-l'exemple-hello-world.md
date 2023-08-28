@@ -1,6 +1,6 @@
 Pour cet exemple, on utilisera la board lpcxpresso55s0.
 Avant tout, il est intéressant de noter qu'un projet **TrustZone** est composé de deux projets, un **Secure** et un **Non Secure**.
-Les exemples vus ici proviennent tous de l'ide MCUXPRESSO.
+Les exemples vus ici proviennent tous de l'ide MCUXPRESSO. J'ai de plus suivi le projet https://mcuoneclipse.com/2019/04/27/trustzone-with-armv8-m-and-the-nxp-lpc55s69-evk/ pour mieux comprendre l'IDE ainsi que le déroulement du programme.
 
 
 
